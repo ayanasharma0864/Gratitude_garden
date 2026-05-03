@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Gratitude Garden</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Particles -->
+    <div id="ambient-particles" class="ambient-container"></div>
+
+    <button id="zen-toggle" class="zen-toggle" title="Toggle Zen Mode">🧘‍♀️</button>
+
+    <div class="wrapper" id="main-wrapper">
+        <header class="app-header">
+            <h1>My Gratitude Garden</h1>
+            <p>Cultivate a positive mind, one seed at a time.</p>
+            
+            <div class="header-stats">
+                <div class="streak-tracker">
+                    <span class="streak-badge" title="Current Streak">🔥 Current: <span id="current-streak">0</span></span>
+                    <span class="streak-badge" title="Longest Streak">🏆 Best: <span id="longest-streak">0</span></span>
+                </div>
+                
+                <!-- Achievements -->
+                <div class="achievements-tracker">
+                    <span id="badge-seedling" class="badge locked" title="Seedling: Plant your first seed">🌱</span>
+                    <span id="badge-streak" class="badge locked" title="Green Thumb: 7-Day Streak">🌿</span>
+                    <span id="badge-master" class="badge locked" title="Master Gardener: 30 Plants">🌳</span>
+                </div>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button id="tab-journal" class="tab-btn active">Log Gratitude</button>
+            <button id="tab-garden" class="tab-btn">My Garden</button>
+        </nav>
+        
+        <div class="content-area">
+            <!-- Journal View -->
+            <section id="view-journal" class="view-section active">
+                <main class="input-card card" id="journal-card">
+                    
+                    <!-- Mindful Breathing -->
+                    <div id="breathing-container" class="breathing-container hidden">
+                        <div class="breathing-circle"></div>
+                        <p id="breathing-text">Inhale...</p>
+                        <button id="skip-breathing-btn" class="btn-text">Skip</button>
+                    </div>
+
+                    <form id="gratitude-form" class="hidden">
+                        <label for="gratitude-input">What made you smile today?</label>
+                        <textarea 
+                            id="gratitude-input" 
+                            placeholder="Write down one thing you are grateful for... (longer entries grow bigger plants!)" 
+                            required 
+                            maxlength="300"
+                        ></textarea>
+                        <button type="submit" id="submit-btn" class="btn-primary">Plant Seed 🌱</button>
+                    </form>
+                    <div id="status-message" class="status-msg hidden"></div>
+                </main>
+            </section>
+
+            <!-- Garden View -->
+            <section id="view-garden" class="view-section hidden">
+                <aside class="garden-card card full-width">
+                    <div class="garden-header">
+                        <h2>Your Garden</h2>
+                        <span class="seed-count"><span id="total-seeds">0</span> plants</span>
+                    </div>
+                    
+                    <div id="garden-grid" class="garden-grid">
+                        <!-- Images rendered here -->
+                    </div>
+                    
+                    <div class="garden-footer">
+                        <div class="footer-left">
+                            <button id="memory-btn" class="btn-secondary hidden">Recall a Memory ⏳</button>
+                        </div>
+                        <div class="footer-right">
+                            <button id="download-btn" class="btn-secondary">Download Journal 📥</button>
+                            <button id="reset-btn" class="btn-text">Clear Garden</button>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+        </div>
+    </div>
+    
+    <!-- Memory Modal -->
+    <div id="memory-modal" class="modal hidden">
+        <div class="modal-content">
+            <button id="close-modal" class="close-btn">&times;</button>
+            <h3 class="modal-title">A memory from <span id="memory-date">...</span></h3>
+            <div class="memory-body">
+                <img id="memory-img" src="" alt="Memory Plant">
+                <p id="memory-text">...</p>
+            </div>
+            <div class="modal-footer">
+                <button id="delete-memory-btn" class="btn-text" style="color: #a0aec0; margin-top: 1.5rem; font-size: 0.9rem;">Prune this Plant ✂️</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
